@@ -13,7 +13,6 @@
       "Bash(wc:*)",
       "Bash(cat:*)",
       "Bash(node:*)",
-      "Bash(npm:*)",
       "Bash(export:*)",
       "Bash(grep:*)",
       "Bash(jq:*)"

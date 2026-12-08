@@ -67,10 +67,8 @@ Ask for the following. Collect in order:
    - LinkedIn scraping requires more Apify budget and works best for professional services niches
    - Recommended: yes for B2B niches (agencies, SaaS, professional services); no for local service businesses
 
-**Apify**
-9. What is your Apify API token?
-   - Stored in `.env` as `APIFY_TOKEN` (not in the config file)
-   - If they don't have one yet: "You can add it later. Create `.env` in this folder and add: APIFY_TOKEN=your_token"
+Never ask for the Apify token in the chat. It can spend money on the
+member's Apify account. The member adds it to `.env` themselves (Step 4).
 
 ### Step 3: Write Config
 
@@ -107,24 +105,26 @@ Write to `config/lead-criteria.md`:
 [Any niche-specific notes the member added]
 ```
 
-### Step 4: Write .env (if token provided)
+### Step 4: Check the Apify Token
 
-If the member provided their Apify token, write `.env`:
+Check that `.env` has a token, without printing it:
 
-```
-APIFY_TOKEN=their_token_here
-```
-
-Tell them:
-```
-Your Apify token is saved to .env in this folder.
-This file is not tracked by git and stays on your machine only.
+```bash
+grep -q '^APIFY_TOKEN=.' .env 2>/dev/null && echo "token set" || echo "token missing"
 ```
 
-If they didn't provide a token:
+Never read, print, or repeat the token.
+
+If it prints "token set", tell them:
 ```
-When you have your Apify token, create a file called .env in this folder
-and add this line:
+Your Apify token is in .env in this folder.
+Git skips this file, so it stays on your machine only.
+```
+
+If it prints "token missing", tell them:
+```
+Your Apify token isn't set yet. Please don't paste it here in the chat.
+Create a file called .env in this folder and add this line:
 APIFY_TOKEN=your_token_here
 
 Get your token at: https://console.apify.com/account/integrations
