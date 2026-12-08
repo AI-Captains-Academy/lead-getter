@@ -17,17 +17,19 @@ platform that powers all lead discovery.
 
 1. Create a free account at https://apify.com ($5/mo in credits included)
 2. Get your API token at https://console.apify.com/account/integrations
-3. Run `/setup` -- it will store your token in `.env` automatically
+3. Create `.env` in this folder with one line: `APIFY_TOKEN=your_token_here`.
+   Never paste the token into the chat; `/setup` only checks that it is set.
+4. Run `/setup`
 
-> Without an Apify token, `/find-leads` will stop at Phase 1 and prompt
-> you to run `/setup` first.
+> Without an Apify token, `/find-leads` will stop at Phase 1 and ask
+> you to add it to `.env`.
 
 **Cost**: $0.50-$2.00 per run of 25-50 leads. Starter plan ($39/mo)
 recommended for regular use (covers 20-50 runs/month).
 
 ## Quick Start
 
-- `/setup` -- Configure your niche, location, active rigs, Apify key, and budget (run once)
+- `/setup` -- Configure your niche, location, active rigs, and budget, and check your Apify token (run once)
 - `/find-leads` -- Run a lead discovery pass (uses your defaults)
 - `/find-leads dentists "Austin TX"` -- Override niche/location for a single run
 

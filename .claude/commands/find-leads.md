@@ -30,7 +30,7 @@ Follow the Context Engineering rules in CLAUDE.md:
 ### Phase 1: Input & Planning
 
 1. Read `config/lead-criteria.md` for defaults
-2. Check `.env` exists and contains `APIFY_TOKEN` -- if missing, stop and tell member to run `/setup`
+2. Check `.env` exists and contains `APIFY_TOKEN`, without printing it -- if missing, stop and tell the member to create `.env` in this folder with the line `APIFY_TOKEN=your_token_here`. Never ask for the token in the chat
 3. Apply any argument overrides to the defaults
 4. Determine final run parameters:
    - `niche`: from args or config default

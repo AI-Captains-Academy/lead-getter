@@ -19,19 +19,33 @@ The Lead Getter Rig finds businesses that have observable problems matching the 
 
 ## Quick Start
 
-### 1. Setup (once)
+### 1. Copy the Rig and Open It in Claude Code
+```bash
+git clone https://github.com/AI-Captains-Academy/lead-getter.git
+cd lead-getter
+claude
+```
+
+### 2. Add Your Apify Token (Once)
+In the `lead-getter` folder, create a file named `.env` with one line:
+```
+APIFY_TOKEN=your_token_here
+```
+Get your token at https://console.apify.com/account/integrations. The token can spend Apify credit, so keep it in this file, never in the chat. Git skips `.env`, so it stays on your machine.
+
+### 3. Setup (Once)
 ```
 /setup
 ```
-Configure your niche, location, active rigs, and Apify API key.
+Configure your niche, location, active rigs, and budget.
 
-### 2. Find Leads
+### 4. Find Leads
 ```
 /find-leads
 ```
 Runs with your defaults. Takes 5-15 minutes. Costs $0.50-$2.00 in Apify credits.
 
-### 3. Review and Pitch
+### 5. Review and Pitch
 Open `output/<run-slug>/leads/run-summary.md` to see your top leads.
 Open any `leads/cards/<slug>.md` for the full card with hook and next steps.
 
@@ -53,9 +67,12 @@ Open any `leads/cards/<slug>.md` for the full card with hook and next steps.
 
 ## Requirements
 
-- **Apify account** (free at apify.com -- $5/mo in credits included)
-- **Apify API token** stored in `.env` as `APIFY_TOKEN`
+- **[Claude Code](https://code.claude.com/docs/en/setup)** CLI installed and configured
+- **[Git](https://git-scm.com/downloads)**, to copy the rig
 - **Node.js 20.6+** (for the Apify runner script)
+- **Apify account** (free at apify.com -- $5/mo in credits included)
+- **Apify API token** stored in `.env` as `APIFY_TOKEN` (Quick Start, step 2)
+- Optional: the `mcpc` tool, which the rig uses to look up a scraper's settings. If it's missing, the rig asks before installing it.
 
 Recommended: Apify Starter plan ($39/mo) for regular use.
 
@@ -96,3 +113,9 @@ output/
         mountain-view-plumbing.md
         ...
 ```
+
+---
+
+## Credits
+
+Inspired by the [safe-agentic-workflow](https://github.com/bybren-llc/safe-agentic-workflow) pattern by Bybren LLC.
